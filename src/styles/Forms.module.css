@@ -1,0 +1,159 @@
+/* Container with a subtle gradient background */
+.container {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f9f9f9 0%, #e4e8f0 100%);
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+/* Card layout with an entry slide-in/fade-in animation */
+.formCard {
+  width: 100%;
+  max-width: 440px;
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), 0 1px 8px rgba(0, 0, 0, 0.02);
+  animation: fadeInCard 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Form Title styling */
+.title {
+  margin-top: 0;
+  margin-bottom: 28px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1f36;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+/* Input group container */
+.inputGroup {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column; 
+  align-items: flex-start;
+}
+
+/* Refined label typography */
+.label {
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #4f566b;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+/* Input field with updated border interactions */
+.inputField {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #d9dce1;
+  font-size: 15px;
+  color: #2a3042;
+  background-color: #fff;
+  box-sizing: border-box;
+  transition: all 0.25s ease;
+}
+
+/* Changes border and label context color on focus */
+.inputGroup:focus-within .label {
+  color: #4a90e2;
+}
+
+.inputField:focus {
+  border-color: #0466d6;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.15);
+  background-color: #fff;
+}
+
+/* Smooth fade-in for error text so it doesn't jarringly snap */
+.errorText {
+  color: #e63946;
+  font-size: 13px;
+  margin-top: 6px;
+  font-weight: 500;
+  animation: fadeInError 0.2s ease out forwards;
+}
+
+/* Sleek primary action button with hover lift effect */
+.submitBtn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: none;
+  background-color: #4a90e2;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 14px;
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.25);
+  transition: all 0.2s ease;
+}
+
+/* Modern hover and active/press interactions */
+.submitBtn:hover {
+  background-color: #0360bd;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(74, 144, 226, 0.35);
+}
+
+.submitBtn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.2);
+}
+
+/* Textarea specific adjustments */
+textarea.inputField {
+  min-height: 90px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* --- Keyframe Animations --- */
+
+@keyframes fadeInCard {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInError {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* When the input group is focused, gently lift and shift the label */
+.inputGroup:focus-within .label {
+  color: #0376b9;
+  transform: translateX(4px);
+  font-weight: 600;
+}
+
+/* Ensure the label has a transition property to make the movement smooth */
+.label {
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #4f566b;
+  font-size: 14px;
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), color 0.2s ease;
+}

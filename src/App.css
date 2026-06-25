@@ -1,0 +1,20 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  background-color: #f0f2f5; /* Light grey background for the whole page */
+  text-decoration: #010e1a;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center; /* Helps center your form card on the screen */
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%; /* Allows the form card to control its own max-width */
+  margin: 0 auto;
+}
